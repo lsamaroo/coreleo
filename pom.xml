@@ -5,13 +5,13 @@
     <packaging>jar</packaging>
     <groupId>com.coreleo</groupId>
     <artifactId>coreleo</artifactId>
-    <version>1.0.0</version>
+    <version>1.0.1</version>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
         <!-- Set global compiler release versions -->
-        <maven.compiler.release>11</maven.compiler.release>
+        <maven.compiler.release>17</maven.compiler.release>
 
         <!-- Jacoco plugin version -->
         <jacoco.maven.plugin.version>0.8.13</jacoco.maven.plugin.version>
@@ -20,12 +20,12 @@
 
     <!-- Dependencies -->
     <dependencies>
-        <!-- Servlet API -->
+        <!-- Servlet API: the web container supplies it, so it is not passed on to applications that use coreleo -->
         <dependency>
             <groupId>javax</groupId>
             <artifactId>javaee-web-api</artifactId>
             <version>8.0</version>
-            <scope>compile</scope>
+            <scope>provided</scope>
         </dependency>
 
         <!-- Apache Commons Lang -->
