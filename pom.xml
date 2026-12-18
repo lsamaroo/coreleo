@@ -20,6 +20,23 @@
 
     <!-- Dependencies -->
     <dependencies>
+        <!-- Full servlet API for tests only: the javaee-web-api jar below has no resources, so Cookie cannot load.
+             It is listed first so the test class path uses it. -->
+        <dependency>
+            <groupId>javax.servlet</groupId>
+            <artifactId>javax.servlet-api</artifactId>
+            <version>4.0.1</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- In-memory database for the JDBC helper tests only -->
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <version>2.2.224</version>
+            <scope>test</scope>
+        </dependency>
+
         <!-- Servlet API: the web container supplies it, so it is not passed on to applications that use coreleo -->
         <dependency>
             <groupId>javax</groupId>

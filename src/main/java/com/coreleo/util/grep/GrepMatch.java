@@ -33,7 +33,7 @@ public final class GrepMatch implements Comparable<GrepMatch>
 			return compare;
 		}
 
-		compare = lineNumber - this.getLineNumber();
+		compare = lineNumber - other.getLineNumber();
 		if (compare != 0)
 		{
 			return compare;

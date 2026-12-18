@@ -106,28 +106,18 @@ public final class WebUtil {
             for (final var i = map.entrySet().iterator(); i.hasNext();) {
                 final var entry = (Map.Entry) i.next();
 
-                final var key = entry.getKey();
+                final var key = URLEncoder.encode(String.valueOf(entry.getKey()), Constants.UTF8);
                 final var value = entry.getValue();
 
-                if ((value != null) && (value instanceof Object[])) {
-                    final var valueArray = (Object[]) value;
-                    if (valueArray != null && valueArray.length > 0) {
-                        for (final Object obj : valueArray) {
-                            if (obj != null) {
-                                buff.append(URLEncoder.encode(String.valueOf(key), Constants.UTF8));
-                                buff.append(Constants.EQUAL);
-                                buff.append(URLEncoder.encode(String.valueOf(obj), Constants.UTF8));
-                            }
-                        }
-                    } else {
-                        buff.append(URLEncoder.encode(String.valueOf(key), Constants.UTF8));
-                        buff.append(Constants.EQUAL);
-                        buff.append(URLEncoder.encode(String.valueOf(value), Constants.UTF8));
-                    }
+                // a parameter with several values repeats the key: key=v1&key=v2
+                final Object[] values = (value instanceof Object[]) ? (Object[]) value : new Object[] { value };
+                if (values.length == 0) {
+                    appendQueryPair(buff, key, "");
                 }
-
-                if (i.hasNext()) {
-                    buff.append(Constants.AMPERSAND);
+                for (final Object obj : values) {
+                    if (obj != null) {
+                        appendQueryPair(buff, key, URLEncoder.encode(String.valueOf(obj), Constants.UTF8));
+                    }
                 }
             }
         } catch (final Exception e) {
@@ -137,6 +127,13 @@ public final class WebUtil {
 
         return (buff.length() != 0) ? buff.toString() : null;
 
+    }
+
+    private static void appendQueryPair(final StringBuilder buff, final String encodedKey, final String encodedValue) {
+        if (buff.length() != 0) {
+            buff.append(Constants.AMPERSAND);
+        }
+        buff.append(encodedKey).append(Constants.EQUAL).append(encodedValue);
     }
 
     /** replace metacharacters in HTML with their html values. */
@@ -498,7 +495,9 @@ public final class WebUtil {
     }
 
     public static String getRequestedPageFileExtension(final String url) {
-        return url.contains(".") ? url.substring(url.indexOf(".")) : "";
+        // only the last path segment can have an extension; "http://foo.com/a" has none
+        final var page = url.substring(url.lastIndexOf('/') + 1);
+        return page.contains(".") ? page.substring(page.lastIndexOf('.')) : "";
     }
 
 }

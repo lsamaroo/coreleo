@@ -101,7 +101,7 @@ public class StringUtil {
     public static String replaceAllCharacters(final String target, final char[] characters, final String replacement) {
         String newValue = target;
         for (final char c : characters) {
-            newValue = newValue.replaceAll(String.valueOf(c), replacement);
+            newValue = newValue.replace(String.valueOf(c), replacement);
         }
         return newValue;
     }
@@ -183,8 +183,8 @@ public class StringUtil {
         }
 
         if (phoneNumber.length() == 11) {
-            return phoneNumber.charAt(0) + " (" + phoneNumber.substring(0, 3) + ") " + phoneNumber.substring(3, 6) + "-"
-                    + phoneNumber.substring(6, 10);
+            return phoneNumber.charAt(0) + " (" + phoneNumber.substring(1, 4) + ") " + phoneNumber.substring(4, 7) + "-"
+                    + phoneNumber.substring(7, 11);
         }
 
         return "(" + phoneNumber.substring(0, 3) + ") " + phoneNumber.substring(3, 6) + "-" + phoneNumber.substring(6,
@@ -203,8 +203,8 @@ public class StringUtil {
     }
 
     public static String replaceAllNamedParameter(final String x, final String name, final String value) {
-        final String pattern = "\\{" + name + "\\}";
-        return x.replaceAll(pattern, value);
+        final String pattern = "\\{" + Pattern.quote(name) + "\\}";
+        return x.replaceAll(pattern, Matcher.quoteReplacement(value));
     }
 
     public static String replaceNamedParameter(final String x, final String name, final Object value) {
@@ -212,8 +212,8 @@ public class StringUtil {
     }
 
     public static String replaceNamedParameter(final String x, final String name, final String value) {
-        final String pattern = "\\{" + name + "\\}";
-        return x.replaceFirst(pattern, value);
+        final String pattern = "\\{" + Pattern.quote(name) + "\\}";
+        return x.replaceFirst(pattern, Matcher.quoteReplacement(value));
     }
 
     public static String toProperCase(final String x) {

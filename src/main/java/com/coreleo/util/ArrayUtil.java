@@ -498,7 +498,7 @@ public final class ArrayUtil {
 
         var max = x[0];
 
-        for (var i = 1; i < 24; i++) {
+        for (var i = 1; i < x.length; i++) {
             max = NumberUtil.getMax(max, x[i]);
         }
 
@@ -512,7 +512,7 @@ public final class ArrayUtil {
 
         var max = x[0];
 
-        for (var i = 1; i < 24; i++) {
+        for (var i = 1; i < x.length; i++) {
             max = NumberUtil.getMax(max, x[i]);
         }
 
@@ -526,7 +526,7 @@ public final class ArrayUtil {
 
         var max = x[0];
 
-        for (var i = 1; i < 24; i++) {
+        for (var i = 1; i < x.length; i++) {
             max = NumberUtil.getMax(max, x[i]);
         }
         return NumberUtil.toBigDecimal(max, null);
@@ -539,7 +539,7 @@ public final class ArrayUtil {
 
         var min = x[0];
 
-        for (var i = 1; i < 24; i++) {
+        for (var i = 1; i < x.length; i++) {
             min = NumberUtil.getMin(min, x[i]);
         }
 
@@ -553,7 +553,7 @@ public final class ArrayUtil {
 
         var min = x[0];
 
-        for (var i = 1; i < 24; i++) {
+        for (var i = 1; i < x.length; i++) {
             min = NumberUtil.getMin(min, x[i]);
         }
 
@@ -567,7 +567,7 @@ public final class ArrayUtil {
 
         var min = x[0];
 
-        for (var i = 1; i < 24; i++) {
+        for (var i = 1; i < x.length; i++) {
             min = NumberUtil.getMin(min, x[i]);
         }
 

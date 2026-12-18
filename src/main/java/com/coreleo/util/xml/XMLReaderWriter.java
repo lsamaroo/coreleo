@@ -7,6 +7,7 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 
+import javax.xml.XMLConstants;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 import javax.xml.parsers.ParserConfigurationException;
@@ -80,7 +81,9 @@ public class XMLReaderWriter {
             // specify the Document type definition
             // transformer.setOutputProperty( OutputKeys.DOCTYPE_SYSTEM, dtd );
 
-            transformer.transform(new DOMSource(document), new StreamResult(new FileOutputStream(file)));
+            try (FileOutputStream out = new FileOutputStream(file)) {
+                transformer.transform(new DOMSource(document), new StreamResult(out));
+            }
             return true;
         }
         catch (Exception e) {
@@ -137,6 +140,7 @@ public class XMLReaderWriter {
             DocumentBuilderFactory builderFactory = DocumentBuilderFactory.newInstance();
 
             builderFactory.setValidating(validate);
+            disableExternalEntities(builderFactory, validate);
 
             DocumentBuilder builder = builderFactory.newDocumentBuilder();
 
@@ -158,6 +162,22 @@ public class XMLReaderWriter {
             LogUtil.error(this, ioe);
             return null;
         }
+    }
+
+    /**
+     * Stops an XML file from reading other files or URLs through external entities (XXE). The external DTD is still
+     * loaded when the caller asks for validation, because validating needs it.
+     */
+    private static void disableExternalEntities(DocumentBuilderFactory factory, boolean validate)
+            throws ParserConfigurationException {
+        factory.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);
+        factory.setFeature("http://xml.org/sax/features/external-general-entities", false);
+        factory.setFeature("http://xml.org/sax/features/external-parameter-entities", false);
+        if (!validate) {
+            factory.setFeature("http://apache.org/xml/features/nonvalidating/load-external-dtd", false);
+        }
+        factory.setXIncludeAware(false);
+        factory.setExpandEntityReferences(false);
     }
 
     // Initialization on Demand Holder idiom

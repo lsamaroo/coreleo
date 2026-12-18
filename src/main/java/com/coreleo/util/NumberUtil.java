@@ -1407,7 +1407,7 @@ public final class NumberUtil
 		}
 		
 		if( x2 == null ){
-			toBigDecimal(x1);
+			return toBigDecimal(x1);
 		}
 		
 		return sum(toBigDecimal(x1), toBigDecimal(x2));

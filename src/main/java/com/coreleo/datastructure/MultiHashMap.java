@@ -54,7 +54,7 @@ public class MultiHashMap extends HashMap<Object, Object> implements Serializabl
             return list.addAll(values);
         }
         else {
-            super.put(key, list);
+            super.put(key, new ArrayList(values));
             return true;
         }
     }

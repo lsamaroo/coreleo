@@ -46,7 +46,7 @@ public class DateRange implements Comparable<DateRange>, Serializable
 
 	public Date getStartDate()
 	{
-		return range.getEnd();
+		return range.getStart();
 	}
 
 	public void setEndDate(Date end)
@@ -80,7 +80,7 @@ public class DateRange implements Comparable<DateRange>, Serializable
 	{
 		Date start = range.getStart();
 		Date end = range.getEnd();
-		return DateUtil.getNumberOfDaysBetween(end, start, false);
+		return DateUtil.getNumberOfDaysBetween(start, end, false);
 	}
 
 	@Override

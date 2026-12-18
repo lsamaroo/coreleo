@@ -267,7 +267,7 @@ public final class ReflectionUtil {
 			c = findConstructorsMatchOnParamsSuperClassOrInterface(clazz, parameterTypes);
 		}
 
-		constructorCache.put(key, c);
+		if (c != null) { constructorCache.put(key, c); }
 
 		if (c == null) {
 			// Parameter values are never logged or put in messages: they may be passwords or other secrets.
